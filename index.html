@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Brasil - Envio de SMS em Massa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">SMS Brasil</div>
+            <ul class="nav-links">
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#precos">Preços</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <a href="#contato" class="btn btn-primary">Começar Agora</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Envio de SMS em Massa para o Brasil</h1>
+            <p class="subtitle">Alta taxa de entrega · API poderosa · Suporte 24/7</p>
+            <div class="hero-cta">
+                <a href="#contato" class="btn btn-primary btn-lg">Teste Grátis</a>
+                <a href="#servicos" class="btn btn-secondary btn-lg">Saiba Mais</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Clientes</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">0.015</span>
+                    <span class="stat-label">USD/SMS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="services">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">📱</div>
+                    <h3>SMS OTP</h3>
+                    <p>Códigos de verificação em segundos. Ideal para apps e fintechs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">📢</div>
+                    <h3>SMS Marketing</h3>
+                    <p>Campanhas promocionais com alta taxa de abertura.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🔔</div>
+                    <h3>Notificações</h3>
+                    <p>Alertas de transação, entrega e lembretes automáticos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🔗</div>
+                    <h3>API REST</h3>
+                    <p>Integração simples com sua plataforma. Documentação completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preços -->
+    <section id="precos" class="pricing">
+        <div class="container">
+            <h2>Preços Simples</h2>
+            <p class="pricing-subtitle">Sem taxa de setup. Sem contrato mínimo.</p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Pacote Básico</h3>
+                    <div class="price">R$ 0.08 <span>/SMS</span></div>
+                    <ul>
+                        <li>Até 10.000 SMS/mês</li>
+                        <li>API inclusa</li>
+                        <li>Suporte por email</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-outline">Escolher</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge">Mais Popular</div>
+                    <h3>Pacote Pro</h3>
+                    <div class="price">R$ 0.05 <span>/SMS</span></div>
+                    <ul>
+                        <li>10.001 - 100.000 SMS/mês</li>
+                        <li>API + Webhook</li>
+                        <li>Suporte prioritário</li>
+                        <li>Relatórios avançados</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-primary">Escolher</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Sob consulta</div>
+                    <ul>
+                        <li>100.000+ SMS/mês</li>
+                        <li>SLA garantido</li>
+                        <li>Suporte 24/7</li>
+                        <li>Dedicated channel</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-outline">Falar com Vendas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2>Fale Conosco</h2>
+            <p class="contact-subtitle">Teste grátis com 100 SMS. Sem cartão de crédito.</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Email</strong>
+                        <a href="mailto:contato@smsbrasil.com">contato@smsbrasil.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>WhatsApp</strong>
+                        <a href="https://wa.me/5511999999999">+55 11 99999-9999</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Telegram</strong>
+                        <a href="https://t.me/smsbrasil">@smsbrasil</a>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Obrigado! Entraremos em contato em breve.');">
+                    <input type="text" placeholder="Nome" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="text" placeholder="Empresa">
+                    <textarea placeholder="Como podemos ajudar?" rows="4"></textarea>
+                    <button type="submit" class="btn btn-primary btn-lg">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 SMS Brasil. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
