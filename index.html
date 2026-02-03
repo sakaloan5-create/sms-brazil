@@ -3,9 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMS Brasil - Envio de SMS em Massa</title>
+    <title>SMS Brasil - Global SMS Service</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-right: 20px;
+        }
+        .lang-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            background: #f0f0f0;
+        }
+        .lang-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+        
+        /* Login Button */
+        .login-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-right: 12px;
+        }
+        .login-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .modal-subtitle {
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        .modal-submit {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .modal-submit:hover {
+            background: #1d4ed8;
+        }
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .modal-footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Header adjustments */
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .lang-switcher {
+                margin-right: 10px;
+            }
+            .lang-btn {
+                padding: 4px 8px;
+                font-size: 12px;
+            }
+            .login-btn {
+                padding: 8px 14px;
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -13,35 +169,80 @@
         <nav class="nav">
             <div class="logo">SMS Brasil</div>
             <ul class="nav-links">
-                <li><a href="#servicos">Serviços</a></li>
-                <li><a href="#precos">Preços</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+                <li><a href="#precos" data-i18n="nav.pricing">Preços</a></li>
+                <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
             </ul>
-            <a href="#contato" class="btn btn-primary">Começar Agora</a>
+            <div class="nav-right">
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')">🇧🇷 PT</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
+                    <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">🇪🇸 ES</button>
+                    <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">🇨🇳 中文</button>
+                </div>
+                
+                <!-- Login Button -->
+                <button class="login-btn" onclick="openModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    <span data-i18n="nav.login">Entrar</span>
+                </button>
+                
+                <a href="#contato" class="btn btn-primary" data-i18n="nav.start">Começar Agora</a>
+            </div>
         </nav>
     </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title" data-i18n="login.title">Bem-vindo de volta</h3>
+            <p class="modal-subtitle" data-i18n="login.subtitle">Faça login para acessar sua conta</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label data-i18n="login.email">Email</label>
+                    <input type="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="login.password">Senha</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="modal-submit" data-i18n="login.submit">Entrar</button>
+            </form>
+            
+            <div class="modal-footer">
+                <p data-i18n="login.noAccount">Não tem conta? <a href="#contato" onclick="closeModal()" data-i18n="login.register">Cadastre-se</a></p>
+            </div>
+        </div>
+    </div>
 
     <!-- Hero -->
     <section class="hero">
         <div class="container">
-            <h1>Envio de SMS em Massa para o Brasil</h1>
-            <p class="subtitle">Alta taxa de entrega · API poderosa · Suporte 24/7</p>
+            <h1 data-i18n="hero.title">Envio de SMS em Massa para o Brasil</h1>
+            <p class="subtitle" data-i18n="hero.subtitle">Alta taxa de entrega · API poderosa · Suporte 24/7</p>
             <div class="hero-cta">
-                <a href="#contato" class="btn btn-primary btn-lg">Teste Grátis</a>
-                <a href="#servicos" class="btn btn-secondary btn-lg">Saiba Mais</a>
+                <a href="#contato" class="btn btn-primary btn-lg" data-i18n="hero.cta1">Teste Grátis</a>
+                <a href="#servicos" class="btn btn-secondary btn-lg" data-i18n="hero.cta2">Saiba Mais</a>
             </div>
             <div class="hero-stats">
                 <div class="stat">
                     <span class="stat-number">99.9%</span>
-                    <span class="stat-label">Uptime</span>
+                    <span class="stat-label" data-i18n="hero.stat1">Uptime</span>
                 </div>
                 <div class="stat">
                     <span class="stat-number">500+</span>
-                    <span class="stat-label">Clientes</span>
+                    <span class="stat-label" data-i18n="hero.stat2">Clientes</span>
                 </div>
                 <div class="stat">
                     <span class="stat-number">0.015</span>
-                    <span class="stat-label">USD/SMS</span>
+                    <span class="stat-label" data-i18n="hero.stat3">USD/SMS</span>
                 </div>
             </div>
         </div>
@@ -50,27 +251,27 @@
     <!-- Serviços -->
     <section id="servicos" class="services">
         <div class="container">
-            <h2>Nossos Serviços</h2>
+            <h2 data-i18n="services.title">Nossos Serviços</h2>
             <div class="services-grid">
                 <div class="service-card">
                     <div class="icon">📱</div>
-                    <h3>SMS OTP</h3>
-                    <p>Códigos de verificação em segundos. Ideal para apps e fintechs.</p>
+                    <h3 data-i18n="services.otp.title">SMS OTP</h3>
+                    <p data-i18n="services.otp.desc">Códigos de verificação em segundos. Ideal para apps e fintechs.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon">📢</div>
-                    <h3>SMS Marketing</h3>
-                    <p>Campanhas promocionais com alta taxa de abertura.</p>
+                    <h3 data-i18n="services.marketing.title">SMS Marketing</h3>
+                    <p data-i18n="services.marketing.desc">Campanhas promocionais com alta taxa de abertura.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon">🔔</div>
-                    <h3>Notificações</h3>
-                    <p>Alertas de transação, entrega e lembretes automáticos.</p>
+                    <h3 data-i18n="services.notification.title">Notificações</h3>
+                    <p data-i18n="services.notification.desc">Alertas de transação, entrega e lembretes automáticos.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon">🔗</div>
-                    <h3>API REST</h3>
-                    <p>Integração simples com sua plataforma. Documentação completa.</p>
+                    <h3 data-i18n="services.api.title">API REST</h3>
+                    <p data-i18n="services.api.desc">Integração simples com sua plataforma. Documentação completa.</p>
                 </div>
             </div>
         </div>
@@ -79,41 +280,41 @@
     <!-- Preços -->
     <section id="precos" class="pricing">
         <div class="container">
-            <h2>Preços Simples</h2>
-            <p class="pricing-subtitle">Sem taxa de setup. Sem contrato mínimo.</p>
+            <h2 data-i18n="pricing.title">Preços Simples</h2>
+            <p class="pricing-subtitle" data-i18n="pricing.subtitle">Sem taxa de setup. Sem contrato mínimo.</p>
             <div class="pricing-cards">
                 <div class="pricing-card">
-                    <h3>Pacote Básico</h3>
+                    <h3 data-i18n="pricing.basic.title">Pacote Básico</h3>
                     <div class="price">R$ 0.08 <span>/SMS</span></div>
                     <ul>
-                        <li>Até 10.000 SMS/mês</li>
-                        <li>API inclusa</li>
-                        <li>Suporte por email</li>
+                        <li data-i18n="pricing.basic.feature1">Até 10.000 SMS/mês</li>
+                        <li data-i18n="pricing.basic.feature2">API inclusa</li>
+                        <li data-i18n="pricing.basic.feature3">Suporte por email</li>
                     </ul>
-                    <a href="#contato" class="btn btn-outline">Escolher</a>
+                    <a href="#contato" class="btn btn-outline" data-i18n="pricing.select">Escolher</a>
                 </div>
                 <div class="pricing-card featured">
-                    <div class="badge">Mais Popular</div>
-                    <h3>Pacote Pro</h3>
+                    <div class="badge" data-i18n="pricing.popular">Mais Popular</div>
+                    <h3 data-i18n="pricing.pro.title">Pacote Pro</h3>
                     <div class="price">R$ 0.05 <span>/SMS</span></div>
                     <ul>
-                        <li>10.001 - 100.000 SMS/mês</li>
-                        <li>API + Webhook</li>
-                        <li>Suporte prioritário</li>
-                        <li>Relatórios avançados</li>
+                        <li data-i18n="pricing.pro.feature1">10.001 - 100.000 SMS/mês</li>
+                        <li data-i18n="pricing.pro.feature2">API + Webhook</li>
+                        <li data-i18n="pricing.pro.feature3">Suporte prioritário</li>
+                        <li data-i18n="pricing.pro.feature4">Relatórios avançados</li>
                     </ul>
-                    <a href="#contato" class="btn btn-primary">Escolher</a>
+                    <a href="#contato" class="btn btn-primary" data-i18n="pricing.select">Escolher</a>
                 </div>
                 <div class="pricing-card">
-                    <h3>Enterprise</h3>
-                    <div class="price">Sob consulta</div>
+                    <h3 data-i18n="pricing.enterprise.title">Enterprise</h3>
+                    <div class="price" data-i18n="pricing.enterprise.price">Sob consulta</div>
                     <ul>
-                        <li>100.000+ SMS/mês</li>
-                        <li>SLA garantido</li>
-                        <li>Suporte 24/7</li>
-                        <li>Dedicated channel</li>
+                        <li data-i18n="pricing.enterprise.feature1">100.000+ SMS/mês</li>
+                        <li data-i18n="pricing.enterprise.feature2">SLA garantido</li>
+                        <li data-i18n="pricing.enterprise.feature3">Suporte 24/7</li>
+                        <li data-i18n="pricing.enterprise.feature4">Dedicated channel</li>
                     </ul>
-                    <a href="#contato" class="btn btn-outline">Falar com Vendas</a>
+                    <a href="#contato" class="btn btn-outline" data-i18n="pricing.contact">Falar com Vendas</a>
                 </div>
             </div>
         </div>
@@ -122,8 +323,8 @@
     <!-- Contato -->
     <section id="contato" class="contact">
         <div class="container">
-            <h2>Fale Conosco</h2>
-            <p class="contact-subtitle">Teste grátis com 100 SMS. Sem cartão de crédito.</p>
+            <h2 data-i18n="contact.title">Fale Conosco</h2>
+            <p class="contact-subtitle" data-i18n="contact.subtitle">Teste grátis com 100 SMS. Sem cartão de crédito.</p>
             <div class="contact-grid">
                 <div class="contact-info">
                     <div class="contact-item">
@@ -139,12 +340,12 @@
                         <a href="https://t.me/smsbrasil">@smsbrasil</a>
                     </div>
                 </div>
-                <form class="contact-form" onsubmit="event.preventDefault(); alert('Obrigado! Entraremos em contato em breve.');">
-                    <input type="text" placeholder="Nome" required>
-                    <input type="email" placeholder="Email" required>
-                    <input type="text" placeholder="Empresa">
-                    <textarea placeholder="Como podemos ajudar?" rows="4"></textarea>
-                    <button type="submit" class="btn btn-primary btn-lg">Enviar</button>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert(translations[currentLang].contact.success);">
+                    <input type="text" data-i18n-placeholder="contact.name" placeholder="Nome" required>
+                    <input type="email" data-i18n-placeholder="contact.email" placeholder="Email" required>
+                    <input type="text" data-i18n-placeholder="contact.company" placeholder="Empresa">
+                    <textarea data-i18n-placeholder="contact.message" placeholder="Como podemos ajudar?" rows="4"></textarea>
+                    <button type="submit" class="btn btn-primary btn-lg" data-i18n="contact.send">Enviar</button>
                 </form>
             </div>
         </div>
@@ -153,8 +354,216 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>© 2025 SMS Brasil. Todos os direitos reservados.</p>
+            <p data-i18n="footer">© 2025 SMS Brasil. Todos os direitos reservados.</p>
         </div>
     </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            pt: {
+                nav: { services: 'Serviços', pricing: 'Preços', contact: 'Contato', login: 'Entrar', start: 'Começar Agora' },
+                hero: { title: 'Envio de SMS em Massa para o Brasil', subtitle: 'Alta taxa de entrega · API poderosa · Suporte 24/7', cta1: 'Teste Grátis', cta2: 'Saiba Mais', stat1: 'Uptime', stat2: 'Clientes', stat3: 'USD/SMS' },
+                services: {
+                    title: 'Nossos Serviços',
+                    otp: { title: 'SMS OTP', desc: 'Códigos de verificação em segundos. Ideal para apps e fintechs.' },
+                    marketing: { title: 'SMS Marketing', desc: 'Campanhas promocionais com alta taxa de abertura.' },
+                    notification: { title: 'Notificações', desc: 'Alertas de transação, entrega e lembretes automáticos.' },
+                    api: { title: 'API REST', desc: 'Integração simples com sua plataforma. Documentação completa.' }
+                },
+                pricing: {
+                    title: 'Preços Simples', subtitle: 'Sem taxa de setup. Sem contrato mínimo.', select: 'Escolher', popular: 'Mais Popular', contact: 'Falar com Vendas',
+                    basic: { title: 'Pacote Básico', feature1: 'Até 10.000 SMS/mês', feature2: 'API inclusa', feature3: 'Suporte por email' },
+                    pro: { title: 'Pacote Pro', feature1: '10.001 - 100.000 SMS/mês', feature2: 'API + Webhook', feature3: 'Suporte prioritário', feature4: 'Relatórios avançados' },
+                    enterprise: { title: 'Enterprise', price: 'Sob consulta', feature1: '100.000+ SMS/mês', feature2: 'SLA garantido', feature3: 'Suporte 24/7', feature4: 'Dedicated channel' }
+                },
+                contact: { title: 'Fale Conosco', subtitle: 'Teste grátis com 100 SMS. Sem cartão de crédito.', name: 'Nome', email: 'Email', company: 'Empresa', message: 'Como podemos ajudar?', send: 'Enviar', success: 'Obrigado! Entraremos em contato em breve.' },
+                login: { title: 'Bem-vindo de volta', subtitle: 'Faça login para acessar sua conta', email: 'Email', password: 'Senha', submit: 'Entrar', noAccount: 'Não tem conta?', register: 'Cadastre-se' },
+                footer: '© 2025 SMS Brasil. Todos os direitos reservados.'
+            },
+            en: {
+                nav: { services: 'Services', pricing: 'Pricing', contact: 'Contact', login: 'Login', start: 'Get Started' },
+                hero: { title: 'Bulk SMS for Brazil', subtitle: 'High delivery rate · Powerful API · 24/7 Support', cta1: 'Free Trial', cta2: 'Learn More', stat1: 'Uptime', stat2: 'Clients', stat3: 'USD/SMS' },
+                services: {
+                    title: 'Our Services',
+                    otp: { title: 'SMS OTP', desc: 'Verification codes in seconds. Ideal for apps and fintechs.' },
+                    marketing: { title: 'SMS Marketing', desc: 'Promotional campaigns with high open rates.' },
+                    notification: { title: 'Notifications', desc: 'Transaction alerts, delivery updates and automated reminders.' },
+                    api: { title: 'REST API', desc: 'Simple integration with your platform. Complete documentation.' }
+                },
+                pricing: {
+                    title: 'Simple Pricing', subtitle: 'No setup fee. No minimum contract.', select: 'Select', popular: 'Most Popular', contact: 'Contact Sales',
+                    basic: { title: 'Basic Plan', feature1: 'Up to 10,000 SMS/month', feature2: 'API included', feature3: 'Email support' },
+                    pro: { title: 'Pro Plan', feature1: '10,001 - 100,000 SMS/month', feature2: 'API + Webhook', feature3: 'Priority support', feature4: 'Advanced reports' },
+                    enterprise: { title: 'Enterprise', price: 'Contact us', feature1: '100,000+ SMS/month', feature2: 'SLA guarantee', feature3: '24/7 support', feature4: 'Dedicated channel' }
+                },
+                contact: { title: 'Contact Us', subtitle: 'Free trial with 100 SMS. No credit card required.', name: 'Name', email: 'Email', company: 'Company', message: 'How can we help?', send: 'Send', success: 'Thank you! We will contact you soon.' },
+                login: { title: 'Welcome back', subtitle: 'Login to access your account', email: 'Email', password: 'Password', submit: 'Login', noAccount: "Don't have an account?", register: 'Sign up' },
+                footer: '© 2025 SMS Brasil. All rights reserved.'
+            },
+            es: {
+                nav: { services: 'Servicios', pricing: 'Precios', contact: 'Contacto', login: 'Entrar', start: 'Empezar' },
+                hero: { title: 'SMS Masivo para Brasil', subtitle: 'Alta tasa de entrega · API potente · Soporte 24/7', cta1: 'Prueba Gratis', cta2: 'Más Info', stat1: 'Disponibilidad', stat2: 'Clientes', stat3: 'USD/SMS' },
+                services: {
+                    title: 'Nuestros Servicios',
+                    otp: { title: 'SMS OTP', desc: 'Códigos de verificación en segundos. Ideal para apps y fintechs.' },
+                    marketing: { title: 'SMS Marketing', desc: 'Campañas promocionales con alta tasa de apertura.' },
+                    notification: { title: 'Notificaciones', desc: 'Alertas de transacción, entrega y recordatorios automáticos.' },
+                    api: { title: 'API REST', desc: 'Integración simple con su plataforma. Documentación completa.' }
+                },
+                pricing: {
+                    title: 'Precios Simples', subtitle: 'Sin tarifa de setup. Sin contrato mínimo.', select: 'Elegir', popular: 'Más Popular', contact: 'Contactar Ventas',
+                    basic: { title: 'Plan Básico', feature1: 'Hasta 10.000 SMS/mes', feature2: 'API incluida', feature3: 'Soporte por email' },
+                    pro: { title: 'Plan Pro', feature1: '10.001 - 100.000 SMS/mes', feature2: 'API + Webhook', feature3: 'Soporte prioritario', feature4: 'Reportes avanzados' },
+                    enterprise: { title: 'Enterprise', price: 'Consultar', feature1: '100.000+ SMS/mes', feature2: 'SLA garantizado', feature3: 'Soporte 24/7', feature4: 'Canal dedicado' }
+                },
+                contact: { title: 'Contáctenos', subtitle: 'Prueba gratis con 100 SMS. Sin tarjeta de crédito.', name: 'Nombre', email: 'Email', company: 'Empresa', message: '¿Cómo podemos ayudarle?', send: 'Enviar', success: '¡Gracias! Nos pondremos en contacto pronto.' },
+                login: { title: 'Bienvenido de vuelta', subtitle: 'Inicie sesión para acceder a su cuenta', email: 'Email', password: 'Contraseña', submit: 'Entrar', noAccount: '¿No tiene cuenta?', register: 'Regístrese' },
+                footer: '© 2025 SMS Brasil. Todos los derechos reservados.'
+            },
+            zh: {
+                nav: { services: '服务', pricing: '价格', contact: '联系我们', login: '登录', start: '立即开始' },
+                hero: { title: '巴西批量短信服务', subtitle: '高送达率 · 强大API · 24/7支持', cta1: '免费试用', cta2: '了解更多', stat1: '在线率', stat2: '客户数', stat3: '美元/条' },
+                services: {
+                    title: '我们的服务',
+                    otp: { title: '短信验证码', desc: '秒级发送验证码，适用于APP和金融科技。' },
+                    marketing: { title: '营销短信', desc: '高打开率的促销活动推送。' },
+                    notification: { title: '通知短信', desc: '交易提醒、物流通知、自动提醒。' },
+                    api: { title: 'API接口', desc: '简单集成到您的平台，完整文档支持。' }
+                },
+                pricing: {
+                    title: '简单透明的价格', subtitle: '无设置费，无最低合同。', select: '选择方案', popular: '最受欢迎', contact: '联系销售',
+                    basic: { title: '基础版', feature1: '月发1万条以内', feature2: '包含API', feature3: '邮件支持' },
+                    pro: { title: '专业版', feature1: '月发1-10万条', feature2: 'API + Webhook', feature3: '优先支持', feature4: '高级报表' },
+                    enterprise: { title: '企业版', price: '联系销售', feature1: '月发10万条以上', feature2: 'SLA保障', feature3: '24/7支持', feature4: '专属通道' }
+                },
+                contact: { title: '联系我们', subtitle: '免费测试100条短信，无需信用卡。', name: '姓名', email: '邮箱', company: '公司', message: '我们如何帮助您？', send: '发送', success: '谢谢！我们会尽快与您联系。' },
+                login: { title: '欢迎回来', subtitle: '登录以访问您的账户', email: '邮箱', password: '密码', submit: '登录', noAccount: '还没有账户？', register: '立即注册' },
+                footer: '© 2025 SMS Brasil. 版权所有。'
+            }
+        };
+
+        let currentLang = 'pt';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-ES' : 'en';
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            
+            // Update all translatable elements
+            const t = translations[lang];
+            
+            // Helper function to set text content
+            const setText = (selector, value) => {
+                const el = document.querySelector(`[data-i18n="${selector}"]`);
+                if (el) el.textContent = value;
+            };
+            
+            // Helper function to set placeholder
+            const setPlaceholder = (selector, value) => {
+                const el = document.querySelector(`[data-i18n-placeholder="${selector}"]`);
+                if (el) el.placeholder = value;
+            };
+            
+            // Nav
+            setText('nav.services', t.nav.services);
+            setText('nav.pricing', t.nav.pricing);
+            setText('nav.contact', t.nav.contact);
+            setText('nav.login', t.nav.login);
+            setText('nav.start', t.nav.start);
+            
+            // Hero
+            setText('hero.title', t.hero.title);
+            setText('hero.subtitle', t.hero.subtitle);
+            setText('hero.cta1', t.hero.cta1);
+            setText('hero.cta2', t.hero.cta2);
+            setText('hero.stat1', t.hero.stat1);
+            setText('hero.stat2', t.hero.stat2);
+            setText('hero.stat3', t.hero.stat3);
+            
+            // Services
+            setText('services.title', t.services.title);
+            setText('services.otp.title', t.services.otp.title);
+            setText('services.otp.desc', t.services.otp.desc);
+            setText('services.marketing.title', t.services.marketing.title);
+            setText('services.marketing.desc', t.services.marketing.desc);
+            setText('services.notification.title', t.services.notification.title);
+            setText('services.notification.desc', t.services.notification.desc);
+            setText('services.api.title', t.services.api.title);
+            setText('services.api.desc', t.services.api.desc);
+            
+            // Pricing
+            setText('pricing.title', t.pricing.title);
+            setText('pricing.subtitle', t.pricing.subtitle);
+            setText('pricing.select', t.pricing.select);
+            setText('pricing.popular', t.pricing.popular);
+            setText('pricing.contact', t.pricing.contact);
+            setText('pricing.basic.title', t.pricing.basic.title);
+            setText('pricing.basic.feature1', t.pricing.basic.feature1);
+            setText('pricing.basic.feature2', t.pricing.basic.feature2);
+            setText('pricing.basic.feature3', t.pricing.basic.feature3);
+            setText('pricing.pro.title', t.pricing.pro.title);
+            setText('pricing.pro.feature1', t.pricing.pro.feature1);
+            setText('pricing.pro.feature2', t.pricing.pro.feature2);
+            setText('pricing.pro.feature3', t.pricing.pro.feature3);
+            setText('pricing.pro.feature4', t.pricing.pro.feature4);
+            setText('pricing.enterprise.title', t.pricing.enterprise.title);
+            setText('pricing.enterprise.price', t.pricing.enterprise.price);
+            setText('pricing.enterprise.feature1', t.pricing.enterprise.feature1);
+            setText('pricing.enterprise.feature2', t.pricing.enterprise.feature2);
+            setText('pricing.enterprise.feature3', t.pricing.enterprise.feature3);
+            setText('pricing.enterprise.feature4', t.pricing.enterprise.feature4);
+            
+            // Contact
+            setText('contact.title', t.contact.title);
+            setText('contact.subtitle', t.contact.subtitle);
+            setText('contact.send', t.contact.send);
+            setPlaceholder('contact.name', t.contact.name);
+            setPlaceholder('contact.email', t.contact.email);
+            setPlaceholder('contact.company', t.contact.company);
+            setPlaceholder('contact.message', t.contact.message);
+            
+            // Login
+            setText('login.title', t.login.title);
+            setText('login.subtitle', t.login.subtitle);
+            setText('login.email', t.login.email);
+            setText('login.password', t.login.password);
+            setText('login.submit', t.login.submit);
+            setText('login.noAccount', t.login.noAccount);
+            setText('login.register', t.login.register);
+            
+            // Footer
+            setText('footer', t.footer);
+        }
+
+        // Modal functions
+        function openModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Login feature coming soon! Redirecting to dashboard...');
+            closeModal();
+        }
+
+        // Close modal on outside click
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('pt');
+        });
+    </script>
 </body>
 </html>
